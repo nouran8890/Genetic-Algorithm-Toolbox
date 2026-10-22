@@ -3,7 +3,7 @@ package Mutations;
 import Chromosomes.BinaryChromosome;
 import java.util.*;
 
-public class MutationTests {
+public class TestBitFlipMutation {
     static int failures = 0;
     static void check(String name, boolean ok) {
         System.out.println((ok ? "PASS  " : "FAIL  ") + name);
