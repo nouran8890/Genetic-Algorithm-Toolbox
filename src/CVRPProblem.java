@@ -126,7 +126,7 @@ public class CVRPProblem implements Problem<PermutationChromosome> {
     @Override
     public boolean isFeasible(PermutationChromosome chromosome) {
         List<List<Integer>> routes = decode(chromosome);
-        int maxVehicles = 5; // كحد أقصى لعدد العربيات في الملف A-n32-k5
+        int maxVehicles = 5;
 
         if (routes.size() > maxVehicles) {
             return false;
