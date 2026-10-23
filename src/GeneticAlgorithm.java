@@ -58,7 +58,7 @@ public class GeneticAlgorithm<T> {
                 bestOverall = currentBest;
             }
 
-            //Selevtion,Crossover,Mutation,Replacement
+            //Selection,Crossover,Mutation,Replacement
             // T = T + 1
             T++;
         }
