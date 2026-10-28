@@ -1,9 +1,12 @@
+package Problems;
 import Chromosomes.PermutationChromosome;
+import Core.Problem;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.*;
-import java.util.regex.Pattern;
+
 
 
 public class CVRPProblem implements Problem<PermutationChromosome> {

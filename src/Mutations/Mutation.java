@@ -2,6 +2,6 @@ package Mutations;
 
 import Chromosomes.Chromosome;
 
-public interface Mutation<C extends Chromosome<?>> {
-    C mutate(C chromosome);
+public interface Mutation<T> {
+    T mutate(T chromosome);
 }
