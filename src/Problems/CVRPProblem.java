@@ -55,7 +55,7 @@ public class CVRPProblem implements Problem<PermutationChromosome> {
                     if (coords == null)
                         throw new IllegalArgumentException("DIMENSION must come before the data sections");
                     String[] p = line.split("\\s+");
-                    int id = Integer.parseInt(p[0]);
+                    //int id = Integer.parseInt(p[0]);
                     int rawId = Integer.parseInt(p[0]);
                     if (section.equals("COORD")) {
                         if (firstId < 0) firstId = rawId;
