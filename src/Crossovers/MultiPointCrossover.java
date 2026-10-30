@@ -11,19 +11,10 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.BiFunction;
 
-/**
- * Multi-point crossover for any list-based chromosome: the parents' genes are cut at random points and every
- * second segment is swapped. It builds the children through a function that knows the chromosome type, so the
- * same code serves binary, integer and float chromosomes. Use the factory methods:
- *
- *   MultiPointCrossover.forBinary(2), forInteger(2), forFloat(2)
- *
- * Not for permutations: swapping segments would create duplicates (use OrderCrossover).
- * If there are fewer gaps than requested points, the number of points is reduced to what fits.
- */
+
 public class MultiPointCrossover<G, C extends Chromosome<G>> implements Crossover<C> {
     private final int points;
-    private final BiFunction<List<G>, C, C> childBuilder;   // (genes, a parent) -> a new chromosome of the same type
+    private final BiFunction<List<G>, C, C> childBuilder;
 
     public MultiPointCrossover(int points, BiFunction<List<G>, C, C> childBuilder) {
         if (points < 1) throw new IllegalArgumentException("At least one crossover point is needed");
@@ -64,9 +55,9 @@ public class MultiPointCrossover<G, C extends Chromosome<G>> implements Crossove
         List<G> child1 = new ArrayList<>(a);
         List<G> child2 = new ArrayList<>(b);
 
-        int k = Math.min(numPoints, size - 1);         // there are only size - 1 places to cut
+        int k = Math.min(numPoints, size - 1);
         if (k >= 1) {
-            Set<Integer> cutSet = new TreeSet<>();      // distinct and sorted
+            Set<Integer> cutSet = new TreeSet<>();
             while (cutSet.size() < k) cutSet.add(rng.nextInt(size - 1) + 1);
             List<Integer> cuts = new ArrayList<>();
             cuts.add(0);
@@ -92,44 +83,3 @@ public class MultiPointCrossover<G, C extends Chromosome<G>> implements Crossove
         return children;
     }
 }
-
-/*
-
-public static <T> List<List<T>> multiPointCrossover(List<T> parent1, List<T> parent2, int numPoints, Random rng) {
-        int size = parent1.size();
-        List<Integer> points = new ArrayList<>();
-        points.add(0);
-        for (int i = 0; i < numPoints; i++) {
-            int p;
-            do {
-                p = rng.nextInt(size - 1) + 1;
-            } while (points.contains(p));
-            points.add(p);
-        }
-        points.add(size);
-        Collections.sort(points);
-
-        List<T> child1Genes = new ArrayList<>(parent1);
-        List<T> child2Genes = new ArrayList<>(parent2);
-
-        boolean swap = false;
-        for (int i = 0; i < points.size() - 1; i++) {
-            int start = points.get(i);
-            int end = points.get(i + 1);
-            if (swap) {
-                for (int j = start; j < end; j++) {
-                    T temp = child1Genes.get(j);
-                    child1Genes.set(j, child2Genes.get(j));
-                    child2Genes.set(j, temp);
-                }
-            }
-            swap = !swap;
-        }
-
-        List<List<T>> children = new ArrayList<>();
-        children.add(child1Genes);
-        children.add(child2Genes);
-        return children;
-    }
-
-*/

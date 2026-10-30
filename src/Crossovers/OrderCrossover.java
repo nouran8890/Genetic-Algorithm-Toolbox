@@ -21,60 +21,28 @@ public class OrderCrossover implements Crossover<PermutationChromosome> {
         return children;
     }
 
-    private PermutationChromosome child(PermutationChromosome segmentParent, PermutationChromosome orderParent, Random rng) {
-        int size = segmentParent.size();
-        int cut1 = rng.nextInt(size);
-        int cut2 = rng.nextInt(size);
-        int start = Math.min(cut1, cut2);
-        int end = Math.max(cut1, cut2);
-
-        List<Integer> genes = new ArrayList<>(Collections.nCopies(size, (Integer) null));
-        Set<Integer> used = new HashSet<>();
-        for (int i = start; i <= end; i++) {
-            genes.set(i, segmentParent.get(i));
-            used.add(segmentParent.get(i));
-        }
-
-        int childIdx = (end + 1) % size;
-        for (int k = 0; k < size; k++) {
-            int gene = orderParent.get((end + 1 + k) % size);
-            if (used.add(gene)) {                  // true when the gene is not in the child yet
-                genes.set(childIdx, gene);
-                childIdx = (childIdx + 1) % size;
-            }
-        }
-        return new PermutationChromosome(genes, segmentParent.getLower(), segmentParent.getUpper());
-    }
-}
-
-/*
-
-public static PermutationChromosome orderCrossover(PermutationChromosome parent1, PermutationChromosome parent2, Random rng) {
+    private PermutationChromosome child(PermutationChromosome parent1, PermutationChromosome parent2, Random rng) {
         int size = parent1.size();
         int cut1 = rng.nextInt(size);
         int cut2 = rng.nextInt(size);
         int start = Math.min(cut1, cut2);
         int end = Math.max(cut1, cut2);
 
-        List<Integer> childGenes = new ArrayList<>(Collections.nCopies(size, null));
-
+        List<Integer> genes = new ArrayList<>(Collections.nCopies(size, null));
+        Set<Integer> used = new HashSet<>();
         for (int i = start; i <= end; i++) {
-            childGenes.set(i, parent1.get(i));
+            genes.set(i, parent1.get(i));
+            used.add(parent1.get(i));
         }
 
-        int currentParent2Idx = (end + 1) % size;
-        int currentChildIdx = (end + 1) % size;
-
-        while (childGenes.contains(null)) {
-            int gene = parent2.get(currentParent2Idx);
-            if (!childGenes.contains(gene)) {
-                childGenes.set(currentChildIdx, gene);
-                currentChildIdx = (currentChildIdx + 1) % size;
+        int childIdx = (end + 1) % size;
+        for (int k = 0; k < size; k++) {
+            int gene = parent2.get((end + 1 + k) % size);
+            if (used.add(gene)) {
+                genes.set(childIdx, gene);
+                childIdx = (childIdx + 1) % size;
             }
-            currentParent2Idx = (currentParent2Idx + 1) % size;
         }
-
-        return new PermutationChromosome(childGenes, parent1.getLower(), parent1.getUpper());
+        return new PermutationChromosome(genes, parent1.getLower(), parent1.getUpper());
     }
-
-*/
+}

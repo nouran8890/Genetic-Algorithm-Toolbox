@@ -26,7 +26,7 @@ public class RouletteSelection<T> implements Selection<T> {
             cumulative += weight[i];
             if (cumulative >= spin) return scoredPopulation.get(i).chromosome;
         }
-        return scoredPopulation.get(n - 1).chromosome;   // only reached through rounding at the very end
+        return scoredPopulation.get(n - 1).chromosome;
     }
 
 }
